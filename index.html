@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepPulse | Exam Progress Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PP</div>
+        <div>
+          <p class="eyebrow">Student Productivity</p>
+          <h1>PrepPulse</h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#tracker">Syllabus</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#streaks">Streaks</a>
+        <a href="#reports">Reports</a>
+      </nav>
+
+      <section class="sidebar-card">
+        <p class="eyebrow">Why It Helps</p>
+        <h2>Built for JEE / NEET momentum</h2>
+        <p>
+          Track what is done, detect weak topics early, and stay consistent with a simple system that feels like a modern study app.
+        </p>
+      </section>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="hero card">
+        <div>
+          <p class="eyebrow">Competitive Exam Companion</p>
+          <h2>Study smarter with a fast, minimal dashboard.</h2>
+          <p class="hero-copy">
+            A responsive web app for students preparing for JEE and NEET to monitor syllabus coverage, daily streaks, test performance, and improvement areas without any login.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="primary-btn" id="markTodayBtn">Mark Today Studied</button>
+          <button class="ghost-btn" id="resetDataBtn">Reset Demo Data</button>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <article class="metric card">
+          <p>Overall Progress</p>
+          <strong id="overallProgressValue">0%</strong>
+          <span>Across all selected subjects</span>
+        </article>
+        <article class="metric card">
+          <p>Study Streak</p>
+          <strong id="currentStreakValue">0 days</strong>
+          <span>Stay consistent every day</span>
+        </article>
+        <article class="metric card">
+          <p>Tests Attempted</p>
+          <strong id="testsTakenValue">0</strong>
+          <span>Track improvement by review</span>
+        </article>
+        <article class="metric card highlight-card">
+          <p>Weakest Area</p>
+          <strong id="weakAreaValue">-</strong>
+          <span>Auto-detected from test analysis</span>
+        </article>
+      </section>
+
+      <section class="card feature-banner">
+        <div>
+          <p class="eyebrow">Real-Life Usefulness</p>
+          <h2>Designed to reduce chaos during serious exam prep.</h2>
+        </div>
+        <div class="feature-points">
+          <span>See backlog clearly</span>
+          <span>Focus on weak chapters</span>
+          <span>Keep daily momentum visible</span>
+          <span>Review progress offline</span>
+        </div>
+      </section>
+
+      <section class="controls card">
+        <div>
+          <p class="eyebrow">Subject Filter</p>
+          <h2>Switch between subjects instantly</h2>
+        </div>
+        <div class="filter-group" id="subjectFilters"></div>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="card section-card" id="tracker">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Syllabus Tracker</p>
+              <h2>Completion by subject and topic</h2>
+            </div>
+            <span class="section-tag">Local Storage Enabled</span>
+          </div>
+          <div id="syllabusList" class="syllabus-list"></div>
+        </article>
+
+        <article class="card section-card" id="analysis">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Test Analysis</p>
+              <h2>Weak areas identified automatically</h2>
+            </div>
+            <span class="section-tag">Productivity Focused</span>
+          </div>
+
+          <form id="testForm" class="test-form">
+            <label>
+              Subject
+              <select id="testSubject"></select>
+            </label>
+            <label>
+              Topic
+              <input id="testTopic" type="text" placeholder="e.g. Electrostatics" required>
+            </label>
+            <label>
+              Score (%)
+              <input id="testScore" type="number" min="0" max="100" placeholder="0 - 100" required>
+            </label>
+            <button type="submit" class="primary-btn">Add Test Result</button>
+          </form>
+
+          <div id="weakAreaList" class="weak-area-list"></div>
+          <div id="testHistory" class="test-history"></div>
+        </article>
+
+        <article class="card section-card" id="streaks">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Daily Streak</p>
+              <h2>Consistency calendar</h2>
+            </div>
+            <span class="section-tag">No Login Required</span>
+          </div>
+          <div class="streak-summary">
+            <div>
+              <p>Current streak</p>
+              <strong id="streakHeadline">0 days</strong>
+            </div>
+            <div>
+              <p>Best streak</p>
+              <strong id="bestStreakValue">0 days</strong>
+            </div>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </article>
+
+        <article class="card section-card charts-card">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Performance Visualization</p>
+              <h2>Interactive charts and trend view</h2>
+            </div>
+            <span class="section-tag">Fast & Responsive</span>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <h3>Subject Progress</h3>
+              <div id="barChart" class="bar-chart"></div>
+            </div>
+            <div class="chart-panel">
+              <h3>Recent Scores</h3>
+              <svg id="lineChart" viewBox="0 0 360 220" role="img" aria-label="Line chart of recent scores"></svg>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card section-card" id="reports">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Reports</p>
+            <h2>Export your progress anytime</h2>
+          </div>
+          <span class="section-tag">Excel / PDF</span>
+        </div>
+        <div class="reports-grid">
+          <div>
+            <h3>Useful for students</h3>
+            <p>
+              Share performance snapshots with parents, mentors, or coaching teachers. Keep clean records of subject progress, streaks, and test trends right in your browser.
+            </p>
+          </div>
+          <div class="report-actions">
+            <button class="primary-btn" id="exportCsvBtn">Export to Excel CSV</button>
+            <button class="ghost-btn" id="exportPdfBtn">Export as PDF</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="syllabusItemTemplate">
+    <article class="syllabus-item">
+      <div class="syllabus-top">
+        <div>
+          <h3></h3>
+          <p class="topic-count"></p>
+        </div>
+        <strong class="subject-progress"></strong>
+      </div>
+      <div class="progress-bar"><span></span></div>
+      <div class="topic-list"></div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
